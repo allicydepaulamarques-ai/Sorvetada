@@ -442,7 +442,7 @@ function draw(t){
     if(mode==2){x.strokeStyle=i?'#2aa7d8':'#ff4f81';x.lineWidth=3;x.beginPath();x.ellipse(q.px*T+20,q.py*T+35,15,6,0,0,7);x.stroke()}
     x.fillStyle='rgba(107,45,74,.18)';x.beginPath();x.ellipse(q.px*T+20,q.py*T+35,13,5,0,0,7);x.fill();
     if(q.pw.inv>0&&(q.pw.inv>3000||((t/120)|0)%2)){x.strokeStyle='#ffd23f';x.lineWidth=3;x.beginPath();x.arc(q.px*T+20,q.py*T+20,21,0,7);x.stroke()}
-    x.drawImage(PI[q.pl],q.px*T,q.py*T-5,40,40);
+    x.imageSmoothingEnabled=true;x.drawImage(PI[q.pl],q.px*T,q.py*T-5,40,40);x.imageSmoothingEnabled=false;
     if(q.fr>0){x.fillStyle='rgba(143,211,255,.6)';x.fillRect(q.px*T+4,q.py*T-3,32,36)}
   });
   toasts.forEach(o=>{
@@ -579,7 +579,7 @@ $('sv').onchange=()=>snd.sfx('crystal');
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&b.id!=='bomb')snd.sfx('click')});
 snd.music('menu');
 setMode(1);
-if($('ver'))$('ver').textContent='Versão 19';
+if($('ver'))$('ver').textContent='Versão 20';
 // Abertura: só o nome do jogo; depois abre a escolha de personagem
 let splT=0;
 function endSplash(){
